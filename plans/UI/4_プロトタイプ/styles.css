@@ -1,0 +1,186 @@
+/* 共通の配色・書体。画面の幅と余白は .shell で調整する。 */
+:root {
+  color-scheme: light;
+  --ink: #1d302c;
+  --muted: #50605b;
+  --link: #205c53;
+  --line: #d0d8d4;
+  --tint: #f1f6f3;
+  --serif: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: white;
+  color: var(--ink);
+  font: 1rem/1.8 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(100% - 2 * clamp(1.25rem, 6vw, 3.625rem), 60rem);
+  margin-inline: auto;
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner {
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  font: 700 clamp(1.2rem, 2.5vw, 1.55rem)/1.5 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+
+main.shell { padding-block: 1.25rem 5rem; }
+main.home { padding-top: clamp(2.6rem, 6vw, 4.2rem); }
+h1 {
+  margin: 0;
+  font: 700 clamp(1.875rem, 4vw, 2.55rem)/1.45 var(--serif);
+}
+
+.breadcrumbs ol, .subject-grid, .link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumbs { margin-bottom: 1.6rem; }
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .55rem;
+  row-gap: .15rem;
+  font-size: .9375rem;
+  color: var(--muted);
+}
+.breadcrumbs li { display: inline-flex; align-items: center; }
+.breadcrumbs li + li::before {
+  content: "";
+  width: .33em;
+  height: .33em;
+  margin-inline-end: .75em;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 2.5rem;
+}
+.subject-grid a, .link-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: .75rem;
+  height: 100%;
+  text-decoration: none;
+}
+.subject-grid a {
+  min-height: 5.75rem;
+  padding: 1.1rem 1.25rem;
+  background-color: var(--tint);
+  border: 1px solid var(--line);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+.subject-grid a::after, .link-list a::after {
+  content: "";
+  flex: none;
+  width: .4em;
+  height: .4em;
+  margin-inline-end: .2em;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.subject-grid a:hover, .link-list a:hover {
+  background-color: #e5efea;
+  text-decoration: underline;
+}
+
+.page-section, .article-body, .intro { margin-top: 2rem; }
+.page-section h2, .article-body h2 {
+  margin: 0;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+.link-list li { border-bottom: 1px solid var(--line); }
+.link-list a {
+  min-height: 4rem;
+  padding: .75rem .45rem .75rem .1rem;
+  font-size: 1.2rem;
+}
+.empty { color: var(--muted); }
+
+.article-body, .intro { max-width: 46rem; }
+.article-body section + section { margin-top: 2rem; }
+.article-body p, .intro p { margin: 1rem 0; }
+.equation {
+  padding: 1rem;
+  background: var(--tint);
+  text-align: center;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  overflow-x: auto;
+}
+.intro { padding-top: 1rem; border-top: 1px solid var(--line); }
+
+.skip-link {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 1;
+  transform: translateY(-200%);
+  padding: .5rem 1rem;
+  background: white;
+}
+.skip-link:focus { transform: none; }
+
+@media (max-width: 42rem) {
+  .header-inner { min-height: 4.25rem; }
+  .breadcrumbs { margin-bottom: 1.15rem; }
+  .breadcrumbs ol { font-size: .875rem; }
+  .page-section, .article-body, .intro { margin-top: 1.5rem; }
+  .subject-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .subject-grid a, .link-list a {
+    min-height: 3.5rem;
+    padding: .6rem .25rem .6rem .1rem;
+    font-size: 1.125rem;
+  }
+  .subject-grid a {
+    background: white;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+}
