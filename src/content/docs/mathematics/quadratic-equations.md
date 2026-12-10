@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+[TOP](/) > [数学](/mathematics/) > [座標幾何学](/mathematics/coordinate-geometry/) > [初等代数学](/mathematics/coordinate-geometry/#elementary-algebra) > 二次方程式
+
 ## 解の公式
 
 二次方程式 $ax^2 + bx + c = 0$（$a \ne 0$）の解は、次の式で求められます。
